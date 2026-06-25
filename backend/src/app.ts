@@ -32,6 +32,7 @@ import bulkBookingRoutes from "./modules/bulk-bookings/bulk-bookings.routes.js";
 import waitlistRoutes from "./modules/waitlist/waitlist.routes.js";
 import paymentRoutes from "./modules/payments/payments.routes.js";
 import notificationRoutes from "./modules/notifications/notifications.routes.js";
+import fleetRoutes from "./modules/fleet/fleet.routes.js";
 
 const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -151,6 +152,7 @@ export async function buildApp() {
   app.use("/api/waitlist", waitlistRoutes);
   app.use("/api/payments", paymentRoutes);
   app.use("/api/notifications", notificationRoutes);
+  app.use("/api/fleet", fleetRoutes);
 
   // ─── Health check ─────────────────────────────────────────────────────────
   app.get("/health", (_req: Request, res: Response) => {

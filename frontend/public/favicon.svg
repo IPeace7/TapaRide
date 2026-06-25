@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Deep ink background -->
-  <rect width="64" height="64" rx="15" fill="#10075C"/>
-
-  <!-- The T mark: geometric pill shapes -->
-  <!-- Left pillar -->
-  <path d="M16 18 L16 46 C16 49.3 18.7 52 22 52 L28 52 C31.3 52 34 49.3 34 46 L34 18 Z" fill="white"/>
-  <!-- Right pillar -->
-  <path d="M30 18 L30 46 C30 49.3 32.7 52 36 52 L42 52 C45.3 52 48 49.3 48 46 L48 18 Z" fill="white"/>
-  <!-- Crossbar (top of T) -->
-  <rect x="11" y="14" width="42" height="11" rx="5.5" fill="white"/>
-
-  <!-- The orange dot: destination / headlight -->
-  <circle cx="45" cy="19.5" r="3.5" fill="#EA580C"/>
+  <defs>
+    <clipPath id="tr-fav-clip">
+      <rect width="64" height="64" rx="15"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tr-fav-clip)">
+    <rect width="64" height="64" fill="#10075C"/>
+    <!-- hill -->
+    <path d="M-5 50 Q 22 34 42 47 Q 56 56 69 48 L69 70 L-5 70 Z" fill="#ffffff" fill-opacity="0.92"/>
+    <!-- road cresting the hill -->
+    <path d="M16 56 C 21 48, 22 45, 25 40 L35 40 C 33 45, 33 50, 37 56 Z" fill="#EA580C"/>
+    <!-- rising sun -->
+    <circle cx="45" cy="26" r="6.5" fill="#EA580C"/>
+  </g>
 </svg>

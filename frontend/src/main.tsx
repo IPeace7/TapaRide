@@ -36,6 +36,7 @@ import MyParcels from "./pages/dashboard/MyParcels";
 import Notifications from "./pages/dashboard/Notifications";
 import PaymentMethods from "./pages/dashboard/PaymentMethods";
 import Settings from "./pages/dashboard/Settings";
+import FleetManagement from "./pages/dashboard/FleetManagement";
 
 const router = createBrowserRouter([
   {
@@ -78,6 +79,7 @@ const router = createBrowserRouter([
       { index: true, element: <Dashboard /> },
       { path: "trips", element: <MyTrips /> },
       { path: "parcels", element: <MyParcels /> },
+      { path: "fleet", element: <ProtectedRoute allowedRoles={['MANAGER', 'OWNER']}><FleetManagement /></ProtectedRoute> },
       { path: "notifications", element: <Notifications /> },
       { path: "payments", element: <PaymentMethods /> },
       { path: "settings", element: <Settings /> },

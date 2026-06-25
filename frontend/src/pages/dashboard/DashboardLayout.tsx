@@ -23,6 +23,12 @@ export default function DashboardLayout() {
     )
   }
 
+  if (user?.role === 'MANAGER' || user?.role === 'OWNER') {
+    nav.push(
+      { to: '/dashboard/fleet', label: 'Fleet Management', icon: 'truck' },
+    )
+  }
+
   nav.push(
     { to: '/dashboard/notifications', label: 'Notifications', icon: 'bell' },
     { to: '/dashboard/settings', label: 'Settings', icon: 'settingsicon' },
