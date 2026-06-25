@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
-  <!-- Transparent background — use on dark surfaces -->
-  <!-- The T mark: two pillar bars + crossbar, in white -->
-  <!-- Left pillar -->
-  <path d="M22 28 L22 56 C22 59.3 24.7 62 28 62 L34 62 C37.3 62 40 59.3 40 56 L40 28 Z" fill="white" fill-opacity="0.95"/>
-  <!-- Right pillar -->
-  <path d="M40 28 L40 56 C40 59.3 42.7 62 46 62 L52 62 C55.3 62 58 59.3 58 56 L58 28 Z" fill="white" fill-opacity="0.95"/>
-  <!-- Crossbar (top of T) -->
-  <rect x="16" y="20" width="48" height="12" rx="6" fill="white" fill-opacity="0.95"/>
-
-  <!-- The orange dot: headlight / destination accent -->
-  <circle cx="54" cy="26" r="4" fill="#EA580C"/>
+  <defs>
+    <clipPath id="tr-markl-clip">
+      <rect width="80" height="80" rx="20"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tr-markl-clip)">
+    <rect width="80" height="80" fill="#10075C"/>
+    <path d="M-6 52 Q 20 30 42 46 Q 62 60 86 40 L86 86 L-6 86 Z" fill="#ffffff" fill-opacity="0.16"/>
+    <path d="M-6 66 Q 26 44 50 60 Q 68 71 86 62 L86 86 L-6 86 Z" fill="#ffffff" fill-opacity="0.92"/>
+    <path d="M22 70 C 28 60, 30 56, 33 50 L43 50 C 41 56, 41 61, 44 70 Z" fill="#EA580C"/>
+    <rect x="32.5" y="61" width="3" height="5" rx="1.5" fill="#ffffff"/>
+    <rect x="34" y="53.5" width="2.4" height="4" rx="1.2" fill="#ffffff"/>
+    <circle cx="55" cy="34" r="7.5" fill="#EA580C"/>
+  </g>
 </svg>

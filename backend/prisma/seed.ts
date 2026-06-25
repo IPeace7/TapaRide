@@ -164,12 +164,25 @@ async function main() {
       plateNumber: 'RAB 001 A',
       model: 'Toyota Coaster',
       capacity: 30,
+      amenities: ['WIFI', 'AC', 'USB_CHARGING'],
       agencyId: agency.id,
       driverId: driver.id,
     },
   });
 
-  console.log('✅ Vehicle created');
+  // A second, larger bus in the same fleet — lets operators demo the
+  // B2B "Change bus" / reassignment flow.
+  await db.vehicle.create({
+    data: {
+      plateNumber: 'RAB 002 B',
+      model: 'Yutong Hiace',
+      capacity: 33,
+      amenities: ['WIFI', 'AC'],
+      agencyId: agency.id,
+    },
+  });
+
+  console.log('✅ Vehicles created');
 
   // ─── Journeys ─────────────────────────────────────────────────────────────
 

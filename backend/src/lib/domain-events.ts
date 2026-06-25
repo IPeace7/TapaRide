@@ -37,6 +37,11 @@ type DomainEventMap = {
   "journey.updated": {
     journeyId: string;
   };
+  "journey.changed": {
+    journeyId: string;
+    changeType: string;
+    notified: number;
+  };
   "ticket.created": {
     journeyId: string;
     userId: string;
