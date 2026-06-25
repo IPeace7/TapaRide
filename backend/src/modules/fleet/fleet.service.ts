@@ -84,7 +84,7 @@ export async function listFleetJourneys(
       include: {
         sourceStation: { select: { name: true } },
         destinationStation: { select: { name: true } },
-        vehicle: { select: { plateNumber: true, model: true, capacity: true } },
+        vehicle: { select: { id: true, plateNumber: true, model: true, capacity: true } },
         _count: { select: { tickets: { where: { status: 'PAID' } } } },
       },
       orderBy: { departureTime: 'asc' },
@@ -164,7 +164,14 @@ export async function listFleetVehicles(userId: string, role: OperatorRole) {
   });
 }
 
-/** Alternative upcoming journeys on the same route the operator can offer. */
+/**
+ * Alternative upcoming journeys on the same route the operator can offer.
+ *
+ * Intentionally NOT scoped to the operator's own agencies: when a trip is
+ * disrupted, operators should be able to suggest any suitable departure on the
+ * same route (including other agencies') so stranded travellers have real
+ * options. Only public schedule data is returned.
+ */
 export async function getAlternativeJourneys(
   userId: string,
   role: OperatorRole,
@@ -298,21 +305,37 @@ export async function reassignVehicle(
     throw new AuthorizationError('That vehicle does not belong to your fleet');
   }
 
-  const bookedSeats = await db.ticket.count({ where: { journeyId, status: 'PAID' } });
-  if (newVehicle.capacity < bookedSeats) {
-    throw new ValidationError(
-      `The new bus seats ${newVehicle.capacity} but ${bookedSeats} are already booked`,
-    );
-  }
+  const updated = await db.$transaction(async (tx) => {
+    const seats = await tx.ticket.aggregate({
+      where: { journeyId, status: 'PAID' },
+      _count: { _all: true },
+      _max: { seatNumber: true },
+    });
+    const bookedSeats = seats._count._all;
+    const highestSeat = seats._max.seatNumber ?? 0;
 
-  const updated = await db.journey.update({
-    where: { id: journeyId },
-    data: { vehicleId: newVehicle.id },
-    include: {
-      sourceStation: { select: { name: true } },
-      destinationStation: { select: { name: true } },
-      vehicle: { select: { plateNumber: true, model: true, capacity: true } },
-    },
+    // The new bus must have enough seats AND cover every assigned seat number,
+    // since travellers keep their specific seat after a swap.
+    if (newVehicle.capacity < bookedSeats) {
+      throw new ValidationError(
+        `The new bus seats ${newVehicle.capacity} but ${bookedSeats} are already booked`,
+      );
+    }
+    if (newVehicle.capacity < highestSeat) {
+      throw new ValidationError(
+        `A traveller holds seat ${highestSeat}, which does not exist on a ${newVehicle.capacity}-seat bus`,
+      );
+    }
+
+    return tx.journey.update({
+      where: { id: journeyId },
+      data: { vehicleId: newVehicle.id },
+      include: {
+        sourceStation: { select: { name: true } },
+        destinationStation: { select: { name: true } },
+        vehicle: { select: { plateNumber: true, model: true, capacity: true } },
+      },
+    });
   });
 
   const routeLabel = `${updated.sourceStation.name} → ${updated.destinationStation.name}`;
