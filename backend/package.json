@@ -4,7 +4,7 @@
   "description": "Transport Agency Platform API",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "NODE_ENV=development tsx watch src/server.ts",
+    "dev": "cross-env NODE_ENV=development tsx watch src/server.ts",
     "build": "npx prisma generate && npm run sync:openapi",
     "sync:openapi": "node scripts/sync-openapi.mjs",
     "test": "NODE_ENV=test node --import tsx --test --test-concurrency=1 tests/**/*.test.ts",
@@ -37,6 +37,7 @@
     "argon2": "^0.44.0",
     "bullmq": "^5.76.6",
     "cors": "^2.8.5",
+    "cross-env": "^10.1.0",
     "dotenv": "^17.4.2",
     "express": "^5.0.1",
     "express-rate-limit": "^7.5.0",
