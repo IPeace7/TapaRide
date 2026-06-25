@@ -12,12 +12,26 @@ import { logger } from './logger.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-// The worker must be a .js file (worker_threads requirement).
-// When running via tsx watch, __dirname points to src/lib → fall back to project-root/dist/lib.
-let WORKER_PATH = path.resolve(__dirname, 'crypto.worker.js');
-if (!existsSync(WORKER_PATH)) {
-  // Go up from src/lib to project root, then into dist/lib
-  WORKER_PATH = path.resolve(__dirname, '..', '..', 'dist', 'lib', 'crypto.worker.js');
+
+// Resolve the worker entry. In production we run compiled JS, so the worker is a
+// sibling .js (or under dist/lib when invoked from source). In development we run
+// via tsx, in which case import.meta.url resolves to this .ts file — point the
+// worker at the .ts source and register the tsx loader so worker threads can
+// load TypeScript too (otherwise the missing .js file crashes in a respawn loop).
+const RUNNING_FROM_TS = __filename.endsWith('.ts');
+let WORKER_PATH: string;
+
+if (RUNNING_FROM_TS) {
+  // Worker threads cannot load .ts directly. Use a small .mjs bootstrap that
+  // registers the tsx ESM loader inside the worker thread, then imports the
+  // TypeScript worker source.
+  WORKER_PATH = path.resolve(__dirname, 'crypto.worker.bootstrap.mjs');
+} else {
+  WORKER_PATH = path.resolve(__dirname, 'crypto.worker.js');
+  if (!existsSync(WORKER_PATH)) {
+    // Go up from src/lib to project root, then into dist/lib
+    WORKER_PATH = path.resolve(__dirname, '..', '..', 'dist', 'lib', 'crypto.worker.js');
+  }
 }
 
 type TaskType =

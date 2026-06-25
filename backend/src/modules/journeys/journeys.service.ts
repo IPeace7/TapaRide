@@ -88,12 +88,13 @@ export async function listJourneys(
       const effectiveSourceId = sourceId || undefined
       const effectiveDestId = destId || undefined
 
+      const { page, pageSize, skip, take } = toPagination(pagination);
+
       // Require at least one filter to avoid full table scans
       if (!effectiveSourceId && !effectiveDestId) {
         return { items: [], page, pageSize, total: 0, totalPages: 0 };
       }
 
-      const { page, pageSize, skip, take } = toPagination(pagination);
       const where = {
         ...(effectiveSourceId ? { sourceStationId: effectiveSourceId } : {}),
         ...(effectiveDestId ? { destinationStationId: effectiveDestId } : {}),

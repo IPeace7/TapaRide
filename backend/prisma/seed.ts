@@ -3,6 +3,7 @@ import { PrismaNeon } from '@prisma/adapter-neon';
 import * as argon2 from 'argon2';
 import { encryptBalance } from '../src/lib/crypto';
 import 'dotenv/config';
+import '../src/lib/neon-local';
 
 const connectionString = `${process.env['DATABASE_URL']}`;
 const adapter = new PrismaNeon({ connectionString });

@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import './neon-local.js';
 import { PrismaClient, Prisma } from '@prisma/client';
 import { PrismaNeon } from '@prisma/adapter-neon';
 
